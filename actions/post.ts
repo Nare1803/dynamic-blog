@@ -20,7 +20,6 @@ export async function deletePost(id: string, wasDraft: boolean) {
   revalidatePath("/blog");
   revalidatePath("/blog/admin");
 
-  // Smart redirect: If it was a draft, go back to drafts.
   if (wasDraft) {
     redirect("/blog/admin");
   } else {
